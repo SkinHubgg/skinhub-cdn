@@ -36,6 +36,13 @@ export type Collectible = {
 	 * type even though the bytes carry it.
 	 */
 	model: string | null
+	/**
+	 * Whether Steam lists it on the market. `false` on trophies, attendance pins, Service Medals,
+	 * earned coins, tournament journals and Map Coins - show no price or market link for those.
+	 *
+	 * Added by the exporter on 2026-11-23; absent from older `collectibles.json` copies.
+	 */
+	tradable?: boolean
 }
 
 export type Collectibles = Collectible[]
