@@ -18,6 +18,15 @@ import type { DatasetOptions } from '../fetch.js'
 import { fetchCdnData } from '../fetch.js'
 import type { IconColor, ImageUrl, RarityToken } from './common.js'
 
+export type TrophyEngraving = {
+	/** `PGL Singapore 2026`. */
+	event: string
+	/** The champion alone on its own trophy; all eight playoff teams, best first, on the others. */
+	teams: string[]
+	/** `Gabriel 'FalleN' Toledo`, in the game's order. Empty on everything but the Champion trophy. */
+	players: string[]
+}
+
 export type Collectible = {
 	/** A decimal string, `'874'`. Unique across the file. */
 	id: string
@@ -43,6 +52,13 @@ export type Collectible = {
 	 * Added by the exporter on 2026-11-23; absent from older `collectibles.json` copies.
 	 */
 	tradable?: boolean
+	/**
+	 * What the base of a CS2 Major trophy reads. The model ships that band blank, so a renderer has
+	 * to draw it. Only on those trophies (24 rows).
+	 *
+	 * Added by the exporter on 2026-12-22; absent from older `collectibles.json` copies.
+	 */
+	engraving?: TrophyEngraving
 }
 
 export type Collectibles = Collectible[]

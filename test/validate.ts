@@ -188,7 +188,10 @@ const namedRow = {
 /** `#rrggbb` of the row's own icon, or null - on every list except music and gloves (see `IconColor`). */
 const iconColor = nullable(str)
 
-export const collectibleShape = obj({ required: { ...namedRow, color: iconColor, model: nullable(str) } })
+export const collectibleShape = obj({
+	required: { ...namedRow, color: iconColor, model: nullable(str) },
+	optional: { tradable: bool, engraving: obj({ required: { event: str, teams: arrayOf(str), players: arrayOf(str) } }) },
+})
 
 export const keychainShape = obj({ required: { ...namedRow, color: iconColor } })
 export const musicKitShape = obj({ required: namedRow })
