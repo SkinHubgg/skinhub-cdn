@@ -145,9 +145,9 @@ export type ImageOptions = {
 	time?: ImageTime
 	/** CS2's wetness layer. Not deterministic, so the answer is cached for 5 minutes, not a year. */
 	rain?: boolean
-	/** `0` disables the post chain, up to 10. Default 1. */
+	/** Glow strength, up to 10. Default 0, off. */
 	bloom?: number
-	/** Bloom spill, 0 to 10. Default 1. */
+	/** Bloom spill, 0 to 10. Default 0. */
 	spill?: number
 	/** Anti-aliasing. On by default. */
 	aa?: boolean
