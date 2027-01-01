@@ -59,6 +59,14 @@ export type Collectible = {
 	 * Added by the exporter on 2026-12-22; absent from older `collectibles.json` copies.
 	 */
 	engraving?: TrophyEngraving
+	/**
+	 * A Premier season medal's rating colour (1-7, 7 is gold) and how many of its five bars are lit.
+	 * All 36 medals of a season share one model, so a renderer has to colour it. Absent on each
+	 * season's plain medal, which has no bar lit.
+	 *
+	 * Added by the exporter on 2027-01-01; absent from older `collectibles.json` copies.
+	 */
+	premier?: { color: number; bars: number }
 }
 
 export type Collectibles = Collectible[]
